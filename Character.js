@@ -22,8 +22,12 @@ class Snowman {
   show() {
     push();
     translate(this.x, this.y);
-
-    //Contours head and body
+    this.drawBody();
+    this.drawFace();
+    pop();
+  }
+  //Contours head and body
+  drawBody() {
     stroke(0);
     strokeWeight(4);
     noFill();
@@ -35,7 +39,28 @@ class Snowman {
     fill(255);
     circle(0, 0, this.r * 2);
     circle(0, this.headY, this.headR * 2);
+  }
+  drawFace() {
+    //Nose
+    let noseY = this.headY + this.headR * 0.15;
+    fill(250, 140, 0);
+    stroke(0);
+    strokeWeight(1.5);
+    triangle(
+      0,
+      noseY - this.headR * 0.2,
+      0,
+      noseY + this.headR * 0.2,
+      this.headR * 1.2,
+      noseY
+    );
 
-    pop();
+    //Eyes
+    noStroke();
+    fill(0);
+    let eyeY = this.headY - this.headR * 0.3;
+    let eyeSize = this.headR * 0.22;
+    circle(-this.headR * 0.3, eyeY, eyeSize);
+    circle(this.headR * 0.4, eyeY, eyeSize);
   }
 }
