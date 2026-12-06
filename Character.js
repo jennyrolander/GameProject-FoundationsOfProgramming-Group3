@@ -8,6 +8,7 @@ function setup() {
 function draw() {
   background(185, 238, 250);
   snowman1.show();
+  snowman1.move();
 }
 
 class Snowman {
@@ -15,8 +16,30 @@ class Snowman {
     this.x = x;
     this.y = y;
     this.r = r;
+    this.speed = 12; // Decides speed
     this.headR = this.r * 0.7; //Make head smaller than body
     this.headY = -this.r - this.headR * 0.5; //Make head sit on top of body
+  }
+
+  move() {
+    //Move to the left
+    if (keyIsDown(LEFT_ARROW)) {
+      this.x -= this.speed;
+    }
+    //Move to the right
+    if (keyIsDown(RIGHT_ARROW)) {
+      this.x += this.speed;
+    }
+
+    //if gone right - appear left
+    if (this.x > width + this.r) {
+      this.x = -this.r;
+    }
+
+    // if gone left - appear right
+    if (this.x < -this.r) {
+      this.x = width + this.r;
+    }
   }
 
   show() {
