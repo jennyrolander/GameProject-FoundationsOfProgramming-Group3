@@ -17,7 +17,9 @@ class Snowman {
     this.y = y;
     this.r = r;
     this.speed = 20; //Decides speed
-    this.direction = 1; //Changes direction of face
+    this.direction = 1; //Changes direction of face left/right
+    this.noseShot = 0; //Decides when nose is shot
+    this.noseEdgeY = 0; //Decides when nose is at the edge
     this.headR = this.r * 0.7; //Make head smaller than body
     this.headY = -this.r - this.headR * 0.5; //Make head sit on top of body
   }
@@ -33,7 +35,10 @@ class Snowman {
       this.x += this.speed;
       this.direction = 1;
     }
-
+    //Initiate nose shoot
+    if (keyIsDown(UP_ARROW)) {
+      this.noseShot = 1;
+    }
     //if gone right - appear left
     if (this.x > width + this.r) {
       this.x = -this.r;
@@ -42,6 +47,17 @@ class Snowman {
     // if gone left - appear right
     if (this.x < -this.r) {
       this.x = width + this.r;
+    }
+
+    //Nose shoots
+    if (this.noseShot === 1) {
+      this.noseEdgeY -= 20;
+    }
+
+    //Get nose back
+    if (this.noseEdgeY < -height) {
+      this.noseEdgeY = 0;
+      this.noseShot = 0;
     }
   }
 
@@ -69,25 +85,43 @@ class Snowman {
   }
   drawFace() {
     //Nose
-    let noseY = this.headY + this.headR * 0.15;
+    let noseY = this.noseEdgeY + this.headY + this.headR * 0.15;
     fill(250, 140, 0);
     stroke(0);
     strokeWeight(1.5);
-    triangle(
-      0,
-      noseY - this.headR * 0.2,
-      0,
-      noseY + this.headR * 0.2,
-      this.headR * 1.2,
-      noseY
-    );
+
+    if (this.noseShot === 1) {
+      triangle(
+        -this.headR * 0.2,
+        noseY,
+        this.headR * 0.2,
+        noseY,
+        0,
+        noseY - this.headR * 1.2
+      );
+    } else {
+      triangle(
+        0,
+        noseY - this.headR * 0.2,
+        0,
+        noseY + this.headR * 0.2,
+        this.headR * 1.2,
+        noseY
+      );
+    }
 
     //Eyes
     noStroke();
     fill(0);
     let eyeY = this.headY - this.headR * 0.3;
     let eyeSize = this.headR * 0.22;
-    circle(-this.headR * 0.3, eyeY, eyeSize);
-    circle(this.headR * 0.4, eyeY, eyeSize);
+    //Change eyes when nose shoot
+    if (this.noseShot === 1) {
+      circle(-this.headR * 0.4, eyeY - 7, eyeSize);
+      circle(this.headR * 0.4, eyeY - 7, eyeSize);
+    } else {
+      circle(-this.headR * 0.3, eyeY, eyeSize);
+      circle(this.headR * 0.4, eyeY, eyeSize);
+    }
   }
 }
