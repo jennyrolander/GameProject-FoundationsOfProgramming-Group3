@@ -16,7 +16,8 @@ class Snowman {
     this.x = x;
     this.y = y;
     this.r = r;
-    this.speed = 12; // Decides speed
+    this.speed = 20; //Decides speed
+    this.direction = 1; //Changes direction of face
     this.headR = this.r * 0.7; //Make head smaller than body
     this.headY = -this.r - this.headR * 0.5; //Make head sit on top of body
   }
@@ -25,10 +26,12 @@ class Snowman {
     //Move to the left
     if (keyIsDown(LEFT_ARROW)) {
       this.x -= this.speed;
+      this.direction = -1;
     }
     //Move to the right
     if (keyIsDown(RIGHT_ARROW)) {
       this.x += this.speed;
+      this.direction = 1;
     }
 
     //if gone right - appear left
@@ -46,6 +49,7 @@ class Snowman {
     push();
     translate(this.x, this.y);
     this.drawBody();
+    scale(this.direction, 1);
     this.drawFace();
     pop();
   }
