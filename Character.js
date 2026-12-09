@@ -82,6 +82,7 @@ class Snowman {
     translate(this.x, this.y);
     this.drawBody();
     scale(this.direction, 1);
+    this.drawScarf();
     this.drawFace();
     pop();
   }
@@ -139,5 +140,21 @@ class Snowman {
       circle(-this.headR * 0.3, eyeY, eyeSize);
       circle(this.headR * 0.4, eyeY, eyeSize);
     }
+  }
+  drawScarf() {
+    //Make the scarf sit between head and body
+    let neckY = this.headY + this.headR * 0.8;
+    let neckW = this.headR * 2;
+
+    stroke(0);
+    strokeWeight(1, 5);
+    fill(0, 155, 119);
+
+    //Hanging parts
+    rect(-neckW * 0.45, neckY, 9, 24, 1);
+    rect(-neckW * 0.25, neckY + 2, 9, 28, 1);
+
+    //Neck part
+    rect(-neckW / 2, neckY - 5.5, neckW, 11, 5);
   }
 }
