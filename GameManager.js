@@ -10,6 +10,9 @@ let player; //craete a player variable
 let playerGravity = 12;
 let playerSpeed = 12; 
 let playerBounce = 0.2; 
+
+let playerStartPosX;
+let playerStartPosY;
 ///////////////PLATFORMS//////////////////
 let platGen; //create a variable for the platform generator 
 ////Set Up Platform Parameters
@@ -36,8 +39,7 @@ function setup(){
         speedY: random(0.5, 2),    // falling speed
         speedX: random(-0.5, 0.5)  // side-to-side movement
      } );}
-/////////////////PLAYER///////////////////////////////////////////
-    player = new faKeCharacter(20,400,40,60, [255,255,255]); // define player variable as a fake character
+
     
 /////////PLATFORM GENERATOR//////////////////////////////////////////////////
     //Get Platform Generator Script
@@ -46,6 +48,14 @@ function setup(){
     let offsetRowAmout = canvasHeight/platformRowCount;
     //Create Platform Grid
     platGen.createPlatformGrid(platformRowCount,platformColumnCount,stageDifficulty,offsetRowAmout); //
+
+/////////////////PLAYER///////////////////////////////////////////
+    //Define Player Start Position
+    // playerStartPosY = platGen.platColumns[platGen.platColumns.length - 1][0].yPos;
+    // playerStartPosX = platGen.platColumns[platGen.platColumns.length - 1][0].xPos;
+
+
+    player = new faKeCharacter(30,400,40,60, [255,255,255]); // define player variable as a fake character
 
 } //END of FUNCTION SETUP
  
@@ -82,6 +92,7 @@ function draw(){
    
  ////////PLAYER && PLAYER BEHAVIOUR/////////////////////////////////////
     player.makeCharacter();// draw fake character;
+
     player.fall(playerGravity); // make player fall in a specific rate
    
     player.moveHorizontal(playerSpeed); //Move Player horizontally based off of a speed
