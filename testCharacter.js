@@ -4,6 +4,8 @@ export default class faKeCharacter
     yPos;
     width;
     height;
+    jumpEndTime = 0;
+    isBouncing = false;
     
     constructor(characterPosX, characterPosY, width, height, characterColor){
 
@@ -11,7 +13,9 @@ export default class faKeCharacter
         this.yPos = characterPosY;
         this.width = width;
         this.height = height;
-        this.characterColor= characterColor; }
+        this.characterColor= characterColor;
+      
+     }
 
     makeCharacter(){
         fill(this.characterColor);
@@ -20,12 +24,18 @@ export default class faKeCharacter
     }
 
     fall(fallVelocity){
-        this.yPos += fallVelocity;
+        if(millis() < this.jumpEndTime){ this.yPos -= fallVelocity*2.5;}
+        else 
+        {   !this.isBouncing;
+            this.yPos += fallVelocity;}
     }
 
-    bounce(bounceAmount){
-        this.yPos -= bounceAmount;
+    bounce( jumpDurationSeconds){
+        
+        if(!this.isBouncing){
+        this.jumpEndTime = millis() + jumpDurationSeconds *1000;}
     }
+    
 
     moveHorizontal(speed){
           //Move to the left
@@ -42,18 +52,20 @@ export default class faKeCharacter
 
     isColliding(object){
 
-        if(Math.abs(this.yPos + this.height - object.yPos) < 10 && 
-        this.xPos + this.width >= object.xPos && 
-        this.xPos <= object.xPos + object.width)
-        {
+       if (
+            millis() >= this.jumpEndTime &&
+            Math.abs(this.yPos + this.height - object.yPos) < 10 &&
+            this.xPos + this.width >= object.xPos &&
+            this.xPos <= object.xPos + object.width
+        ) {
+            !this.isBouncing;
             return true;
+            
+        } else {
+            return false;
         }
 
-        else
-            return false;
-
     }
-
-    
+   
 
 }

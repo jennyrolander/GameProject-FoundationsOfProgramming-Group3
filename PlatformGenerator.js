@@ -1,4 +1,4 @@
-import Platform from "./Platform.js";
+import Platform, { MovingPlatform } from "./Platform.js";
 
 export default class PlatformGenerator {
     constructor() {
@@ -7,17 +7,31 @@ export default class PlatformGenerator {
         this.difficulty = 0.5;
         this.topY = 50;
         this.emptyRows = 0;
+        this.rowsSinceMoving = 0; // counts rows created since last moving platform
+        this.nextMovingTarget = floor(random(10, 16)); // random 10 to 15 rows
+        this.distanceCount = 0;
+        this.rowOffesetAmount =0;
     }
 
     ///////Create a Row in a specific Y position
     createRow(posY) {
         let newRow = [];
         let posX = 10; // the initial x position of the first platform in the row
+
+        this.rowsSinceMoving++;
+        if (this.rowsSinceMoving >= this.nextMovingTarget) {
+            newRow.push(new MovingPlatform(random(10, 210), posY, 80, 20));
+            this.rowsSinceMoving = 0;
+            this.nextMovingTarget = floor(random(10, 16));
+            this.emptyRows = 0;
+            return newRow;
+        }
+
         //// create a chance to add a new platform in a row until c equals the specified column amount, chance is defined by difficulty
         for (let c = 0; c < this.columnCount; c++) {
             
             if (random(1) < this.difficulty) {
-                newRow.push(new Platform(posX, posY, 80, 20, 'blue'));
+                newRow.push(new Platform(posX, posY, 80, 20));
             }
             posX += 100; // increment posX to offset platforms
         }
@@ -28,7 +42,7 @@ export default class PlatformGenerator {
          // Create a platform for empty spaces and reset empty row count
          if (this.emptyRows >= 1) {
              let randomX = 10 + floor(random(this.columnCount)) * 100;
-             newRow.push(new Platform(randomX, posY, 80, 20, 'blue'));
+             newRow.push(new Platform(randomX, posY, 80, 20));
              this.emptyRows = 0;
          }
         } else {
@@ -75,6 +89,8 @@ export default class PlatformGenerator {
         let bottomY = this.topY + (this.platColumns.length - 1) * this.rowOffesetAmount;
         if (bottomY > canvasHeight) {
             this.platColumns.pop();
+            //For every row deleted, add their distance to the score
+            this.distanceCount += Math.floor(this.rowOffesetAmount);
             this.topY -= this.rowOffesetAmount;
             this.platColumns.unshift(this.createRow(this.topY));
         }
@@ -82,4 +98,3 @@ export default class PlatformGenerator {
           //then add a new platform in that position as the first member of the platColumns array
     }
 }
-
