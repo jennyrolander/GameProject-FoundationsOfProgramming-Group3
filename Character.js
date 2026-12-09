@@ -9,6 +9,7 @@ function draw() {
   background(185, 238, 250);
   snowman1.show();
   snowman1.move();
+  snowman1.jump();
 }
 
 class Snowman {
@@ -22,6 +23,21 @@ class Snowman {
     this.noseEdgeY = 0; //Decides when nose is at the edge
     this.headR = this.r * 0.7; //Make head smaller than body
     this.headY = -this.r - this.headR * 0.5; //Make head sit on top of body
+
+    this.velocityY = 0; //Dedices speed up and down
+    this.gravity = 0.6; //The pull downwards
+    this.jumpForce = -15; //Decides how hight it jumps
+  }
+
+  //Drags the snowman down after jump
+  applyGravity() {
+    this.velocityY += this.gravity;
+    this.y += this.velocityY;
+  }
+
+  // Make the snowman jump when hitting platform
+  jump() {
+    this.velocityY = this.jumpForce;
   }
 
   move() {
