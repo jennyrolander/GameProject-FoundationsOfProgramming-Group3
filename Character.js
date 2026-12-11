@@ -1,21 +1,7 @@
-let snowman1;
-
-function setup() {
-  createCanvas(600, 400);
-  snowman1 = new Snowman(100, 300, 30);
-}
-
-function draw() {
-  background(185, 238, 250);
-  snowman1.show();
-  snowman1.move();
-  snowman1.jump();
-}
-
-class Snowman {
+export default class Snowman {
   constructor(x, y, r = 40) {
     this.x = x;
-    this.y = y;
+    this.yPos = y;
     this.r = r;
     this.speed = 20; //Decides speed
     this.direction = 1; //Changes direction of face left/right
@@ -27,12 +13,14 @@ class Snowman {
     this.velocityY = 0; //Dedices speed up and down
     this.gravity = 0.6; //The pull downwards
     this.jumpForce = -15; //Decides how hight it jumps
+
+    this.height = this.r; //If GameManager asks for height, it is radius(this.r)
   }
 
   //Drags the snowman down after jump
   applyGravity() {
     this.velocityY += this.gravity;
-    this.y += this.velocityY;
+    this.yPos += this.velocityY;
   }
 
   // Make the snowman jump when hitting platform
@@ -40,6 +28,14 @@ class Snowman {
     this.velocityY = this.jumpForce;
   }
 
+  isColliding(p) {
+    let isFalling = this.velocityY > 0; //Checks if the snowman is falling
+    let hitY =
+      this.yPos + this.r >= p.yPos && this.yPos + this.r <= p.yPos + p.height; //checks if the bottom of the character is at the correct height
+    let hitX = this.x + this.r > p.xPos && this.x - this.r < p.xPos + p.width; //Checks if snowman aligned on the platform horizontally, if too far left/right he falls down
+
+    return isFalling && hitY && hitX; //sends values back to GameManager
+  }
   move() {
     //Move to the left
     if (keyIsDown(LEFT_ARROW)) {
@@ -79,7 +75,7 @@ class Snowman {
 
   show() {
     push();
-    translate(this.x, this.y);
+    translate(this.x, this.yPos);
     this.drawBody();
     scale(this.direction, 1);
     this.drawScarf();
