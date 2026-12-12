@@ -1,7 +1,7 @@
 let snowman1;
 
 function setup() {
-  createCanvas(600, 400);
+  createCanvas(400, 400);
   snowman1 = new Snowman(100, 300, 30);
 }
 
@@ -12,7 +12,7 @@ function draw() {
   snowman1.jump();
 }
 
-export default class Snowman {
+class Snowman {
   constructor(x, y, r = 40) {
     this.x = x;
     this.y = y;

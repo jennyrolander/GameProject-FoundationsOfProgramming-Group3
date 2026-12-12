@@ -22,10 +22,10 @@ function mousePressed() {
 
 class StartScreen {
   constructor() {
-    this.btnX = 150;
-    this.btnY = 205;
-    this.btnW = 120;
-    this.btnH = 40;
+    this.buttonX = 150;
+    this.buttonY = 205;
+    this.buttonW = 120;
+    this.buttonH = 40;
     this.snow = []; //Creates snow list
     this.snowman = new Snowman(150, 400, 42);
     this.platform = new Platform(90, 444, 120, 22);
@@ -70,7 +70,7 @@ class StartScreen {
     }
   }
 
-  show() {
+  show(highScore = 0) {
     this.drawBackground();
     textFont("Verdana");
 
@@ -97,7 +97,7 @@ class StartScreen {
     fill(220, 248, 255);
     stroke(30, 42, 68);
     strokeWeight(1.5);
-    rect(this.btnX, this.btnY, this.btnW, this.btnH, 10);
+    rect(this.buttonX, this.buttonY, this.buttonW, this.buttonH, 10);
     rectMode(CORNER);
 
     //TEXT INSIDE BUTTON
@@ -118,7 +118,7 @@ class StartScreen {
     fill(220, 248, 255);
     textStyle(BOLD);
     textSize(14);
-    text("HIGH SCORE: 0", 150, 505);
+    text("HIGH SCORE: " + highScore, 150, 505);
 
     //Control instructions
     fill(220, 248, 255);
@@ -128,15 +128,15 @@ class StartScreen {
     text("Press UP arrow to shoot", 150, 560);
   }
   isButtonClicked() {
-    let halfW = this.btnW / 2; //Half width
-    let halfH = this.btnH / 2; //Half height
+    let halfW = this.buttonW / 2; //Half width
+    let halfH = this.buttonH / 2; //Half height
 
     //Check if mouse is inside button
     if (
-      mouseX > this.btnX - halfW &&
-      mouseX < this.btnX + halfW &&
-      mouseY > this.btnY - halfH &&
-      mouseY < this.btnY + halfH
+      mouseX > this.buttonX - halfW &&
+      mouseX < this.buttonX + halfW &&
+      mouseY > this.buttonY - halfH &&
+      mouseY < this.buttonY + halfH
     ) {
       return true;
     }
