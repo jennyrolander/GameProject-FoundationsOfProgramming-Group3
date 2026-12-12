@@ -24,6 +24,7 @@ class Enemy {
     strokeWeight(2);
     this.drawBody();
     this.drawFace();
+    this.drawHorns();
     pop();
   }
 
@@ -35,6 +36,7 @@ class Enemy {
     rectMode(CORNER);
   }
 
+  //FACE
   drawFace() {
     fill(250, 200, 65);
     let eyeX = this.width * 0.2;
@@ -61,5 +63,35 @@ class Enemy {
 
     line(-browOuterX, browOuterY, -browInnerX, browInnerY); //Left eyebrow
     line(browOuterX, browOuterY, browInnerX, browInnerY); //Right eyebrow
+
+    //MOUTH
+    noFill();
+    strokeWeight(2.5);
+
+    let mouthW = this.width * 0.28; //Mouth width
+    let mouthH = this.height * 0.09; //How much bend
+    let mouthY = this.height * 0.12; //Mouth placement
+
+    //The mouth
+    arc(0, mouthY, mouthW, mouthH, PI, TWO_PI);
+  }
+
+  //HORNS
+  drawHorns() {
+    fill(125, 195, 85);
+
+    let outerX = this.width * 0.42; //At flat edge
+    let tipX = this.width * 0.5; //At tip
+    let innerX = this.width * 0.18; //Inner edge
+
+    let baseY = -this.height * 0.3; //Hight flat edge
+    let tipY = -this.height * 0.62; //Hight tip
+    let topY = -this.height * 0.47; //Inner edge attatchment point
+
+    //Left horn
+    triangle(-outerX, baseY, -tipX, tipY, -innerX, topY);
+
+    //Right horn
+    triangle(outerX, baseY, tipX, tipY, innerX, topY);
   }
 }
