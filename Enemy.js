@@ -6,6 +6,7 @@ function setup() {
 }
 function draw() {
   background(170, 240, 255);
+  testEnemy.move();
   testEnemy.show();
 }
 
@@ -15,8 +16,24 @@ class Enemy {
     this.y = y;
     this.width = 70;
     this.height = 85;
+    //Move
+    this.startX = x; //Save startingpoint
+    this.speed = 3; //Speed
+    this.moveRange = 25; //How far moves left/right
   }
 
+  //MOVE ENEMY BACK AND FORTH
+  move() {
+    this.x += this.speed;
+
+    //Make it turn
+    if (
+      this.x > this.startX + this.moveRange ||
+      this.x < this.startX - this.moveRange
+    ) {
+      this.speed *= -1;
+    }
+  }
   show() {
     push();
     translate(this.x, this.y);
