@@ -23,26 +23,67 @@ class StartScreen {
     this.btnY = 205;
     this.btnW = 120;
     this.btnH = 40;
+    this.snow = []; //Creates snow list
+
+    //Fill list with snow
+    for (let i = 0; i < 60; i++) {
+      this.snow.push({
+        x: random(width),
+        y: random(height),
+        size: random(1.5, 4),
+        speedY: random(0.5, 2),
+        speedX: random(-0.5, 0.5),
+      });
+    }
+  }
+
+  //Background and snow
+  drawBackground() {
+    strokeWeight(1);
+    let startColor = color(50, 240, 240);
+    let endColor = color(80, 10, 200);
+
+    for (let y = 0; y < height; y++) {
+      let amt = map(y, 0, height, 0, 1);
+      let gradColor = lerpColor(startColor, endColor, amt);
+      stroke(gradColor);
+      line(0, y, width, y);
+    }
+
+    //Draws and moves snow
+    noStroke();
+    for (let s of this.snow) {
+      fill(255, 255, 255, random(120, 255));
+      circle(s.x, s.y, s.size);
+
+      s.x += s.speedX;
+      s.y += s.speedY;
+
+      if (s.y > height) s.y = 0;
+      if (s.x > width) s.x = 0;
+      if (s.x < 0) s.x = width;
+    }
   }
 
   show() {
-    background(216, 238, 248);
-    textFont("Trebuchet MS");
+    this.drawBackground();
+    textFont("Verdana");
 
     //TITEL DESIGN
-    fill(30, 42, 68);
-    noStroke();
+    fill(220, 248, 255);
+    stroke(30, 42, 68);
+    strokeWeight(3);
     textAlign(CENTER, CENTER);
     textStyle(BOLD);
-    textSize(35);
+    textSize(40);
     text("S N O W", 150, 80);
     text("J U M P", 150, 120);
 
     // PLAY BUTTON
     rectMode(CENTER);
-    fill(255);
+    fill(220, 248, 255);
     stroke(30, 42, 68);
-    strokeWeight(2);
+    strokeWeight(1.5);
     rect(this.btnX, this.btnY, this.btnW, this.btnH, 10);
     rectMode(CORNER);
 
@@ -68,4 +109,3 @@ class StartScreen {
     return false;
   }
 }
-//trying to commit
