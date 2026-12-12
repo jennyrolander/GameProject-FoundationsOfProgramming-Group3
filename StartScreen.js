@@ -79,18 +79,20 @@ class StartScreen {
     textStyle(BOLD);
     textSize(40);
 
+    //Titel text
     noStroke();
     fill(20, 60, 110, 150);
     text("S N O W", 150, 83);
     text("J U M P", 150, 123);
 
+    //Title Shade
     stroke(30, 42, 68);
     strokeWeight(3);
     fill(220, 248, 255);
     text("S N O W", 150, 80);
     text("J U M P", 150, 120);
 
-    // PLAY BUTTON
+    //PLAY BUTTON
     rectMode(CENTER);
     fill(220, 248, 255);
     stroke(30, 42, 68);
