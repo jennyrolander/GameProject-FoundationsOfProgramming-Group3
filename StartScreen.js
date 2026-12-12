@@ -1,4 +1,5 @@
 import Snowman from "./Character.js";
+import Platform from "./Platform.js";
 
 let testScreen;
 
@@ -26,7 +27,8 @@ class StartScreen {
     this.btnW = 120;
     this.btnH = 40;
     this.snow = []; //Creates snow list
-    this.snowman = new Snowman(150, 430, 45);
+    this.snowman = new Snowman(150, 400, 42);
+    this.platform = new Platform(90, 444, 120, 22);
 
     //Fill list with snow
     for (let i = 0; i < 60; i++) {
@@ -46,7 +48,7 @@ class StartScreen {
     let startColor = color(50, 240, 240);
     let endColor = color(80, 10, 200);
 
-    for (let y = 0; y < height; y++) {
+    for (let y = 0; y <= height; y++) {
       let amt = map(y, 0, height, 0, 1);
       let gradColor = lerpColor(startColor, endColor, amt);
       stroke(gradColor);
@@ -73,12 +75,18 @@ class StartScreen {
     textFont("Verdana");
 
     //TITEL DESIGN
-    fill(220, 248, 255);
-    stroke(30, 42, 68);
-    strokeWeight(3);
     textAlign(CENTER, CENTER);
     textStyle(BOLD);
     textSize(40);
+
+    noStroke();
+    fill(20, 60, 110, 150);
+    text("S N O W", 150, 83);
+    text("J U M P", 150, 123);
+
+    stroke(30, 42, 68);
+    strokeWeight(3);
+    fill(220, 248, 255);
     text("S N O W", 150, 80);
     text("J U M P", 150, 120);
 
@@ -96,7 +104,26 @@ class StartScreen {
     textSize(20);
     text("PLAY", 150, 205);
 
+    this.platform.make();
     this.snowman.show();
+
+    // INSTRUCTIONS & HIGH SCORE
+    textAlign(CENTER, CENTER);
+    textStyle(NORMAL);
+    noStroke();
+
+    //High Score
+    fill(220, 248, 255);
+    textStyle(BOLD);
+    textSize(14);
+    text("HIGH SCORE: 0", 150, 505);
+
+    //Control instructions
+    fill(220, 248, 255);
+    textStyle(NORMAL);
+    textSize(12);
+    text("Use LEFT / RIGHT arrows to move", 150, 540);
+    text("Press UP arrow to shoot", 150, 560);
   }
   isButtonClicked() {
     let halfW = this.btnW / 2; //Half width
