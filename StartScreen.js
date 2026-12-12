@@ -1,3 +1,5 @@
+import Snowman from "./Character.js";
+
 let testScreen;
 
 function setup() {
@@ -24,6 +26,7 @@ class StartScreen {
     this.btnW = 120;
     this.btnH = 40;
     this.snow = []; //Creates snow list
+    this.snowman = new Snowman(150, 430, 45);
 
     //Fill list with snow
     for (let i = 0; i < 60; i++) {
@@ -92,6 +95,8 @@ class StartScreen {
     noStroke();
     textSize(20);
     text("PLAY", 150, 205);
+
+    this.snowman.show();
   }
   isButtonClicked() {
     let halfW = this.btnW / 2; //Half width

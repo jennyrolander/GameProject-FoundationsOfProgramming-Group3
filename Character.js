@@ -147,7 +147,7 @@ class Snowman {
     let neckW = this.headR * 2;
 
     stroke(0);
-    strokeWeight(1, 5);
+    strokeWeight(1.5);
     fill(0, 155, 119);
 
     //Hanging parts
