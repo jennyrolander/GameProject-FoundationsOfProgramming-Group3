@@ -24,6 +24,9 @@ let stageDifficulty = 0.2;
 let canvasHeight = 600;
 let canvasWidth = 300;
 let snow = [];
+let myScore;
+let allTimeScores = [];
+let highScore;
 
 function setup() {
   //////////CANVAS//////////////////////////////////////
@@ -132,8 +135,10 @@ function gameUI() {
   stroke(20, 20, 20);
   //Create Score text and update according to distance ran
   fill(255, 255, 255);
+  textAlign(LEFT);
   textSize(24);
-  text("Score: " + platGen.distanceCount, 10, 30);
+  myScore = platGen.distanceCount;
+  text("Score: " + myScore, 10, 30);
 }
 
 //GAME BACKGROUND SCREEN DEFINITION
@@ -184,16 +189,32 @@ function keyPressed() {
 }
 
 function gameOver() {
+  allTimeScores.push(myScore);
+  highScore = Math.max(...allTimeScores);
+  
+  
   fill(180, 140, 80);
   rect(20, 200, 260, 200);
 
+  noStroke();
+  textAlign(CENTER);
   fill(255, 255, 255);
   textSize(34);
-  text("GAME OVER", 50, 300);
+  text("GAME OVER", 150, 280);
 
-  fill(0);
+  fill(220,200,50);
+  textSize(24);
+  text("Score: " + myScore, 150, 310);
+
+  fill(100,220,180);
   textSize(18);
-  text("Press 'R' to Restart", 80, 340);
+  text(" High Score: " + highScore, 150, 330);
+  
+  
+  fill(0);
+  textSize(14);
+  text("Press 'R' to Restart", 150, 360);
+  
 }
 
 window.setup = setup;
