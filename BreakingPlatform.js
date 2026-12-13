@@ -27,29 +27,48 @@ class BreakingPlatform extends Platform {
     stroke(70, 130, 160);
     strokeWeight(2);
 
-    //If broken, make two pieces fall down
+    let halfW = this.width / 2;
+
+    //IF PLATFORM IS BROKEN - MAKE TWO PIECES AND MAKE THEM FALL
     if (this.isBroken) {
       this.yPos += 8;
       this.gap += 1.5;
 
-      let halfW = this.width / 2;
-      //Left half move left
-      rect(this.xPos - this.gap, this.yPos, halfW, this.height);
-      //Right half move right
-      rect(this.xPos + halfW + this.gap, this.yPos, halfW, this.height);
-
-      //If not broken it looks like this (ice-block with crack)
-    } else {
-      rect(this.xPos, this.yPos, this.width, this.height); //create ice-block
-
-      let midX = this.xPos + this.width / 2; //finds middle of platform
-      line(midX, this.yPos, midX - 4, this.yPos + this.height / 2); //Upper half of crack
-      line(
-        midX - 4,
-        this.yPos + this.height / 2,
-        midX + 3,
+      //Draws left half
+      let leftX = this.xPos - this.gap; //Moves to left
+      //Draws four-sided shape
+      quad(
+        leftX,
+        this.yPos,
+        leftX + halfW + 4,
+        this.yPos,
+        leftX + halfW - 4,
+        this.yPos + this.height,
+        leftX,
         this.yPos + this.height
-      ); //Lower half of crack
+      );
+
+      //Draws right half
+      let rightX = this.xPos + halfW + this.gap; //Moves to right
+      //Draws four-sided shape
+      quad(
+        rightX + 4,
+        this.yPos,
+        rightX + halfW,
+        this.yPos,
+        rightX + halfW,
+        this.yPos + this.height,
+        rightX - 4,
+        this.yPos + this.height
+      );
+    } //IF NOT BROKEN IT LOOKS LIKE THIS (ice-block with crack)
+    else {
+      //Create ice-block
+      rect(this.xPos, this.yPos, this.width, this.height);
+
+      //Create a crack
+      let midX = this.xPos + halfW;
+      line(midX + 4, this.yPos, midX - 4, this.yPos + this.height);
     }
   }
 }
@@ -68,8 +87,7 @@ function draw() {
   //Draw platform
   testPlatform.make();
 }
-
-  //Test - click for breaking
+//Test - click for breaking
 function mousePressed() {
   testPlatform.break();
 }
