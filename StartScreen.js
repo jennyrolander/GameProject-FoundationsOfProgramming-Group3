@@ -127,6 +127,8 @@ class StartScreen {
     text("Use LEFT / RIGHT arrows to move", 150, 540);
     text("Press UP arrow to shoot", 150, 560);
   }
+
+  //CHECKS IF BUTTON IS CLICKED
   isButtonClicked() {
     let halfW = this.buttonW / 2; //Half width
     let halfH = this.buttonH / 2; //Half height

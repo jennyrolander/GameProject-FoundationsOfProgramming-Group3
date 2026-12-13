@@ -14,8 +14,8 @@ class Enemy {
   constructor(x, y) {
     this.x = x;
     this.y = y;
-    this.width = 70;
-    this.height = 85;
+    this.width = 58;
+    this.height = 70;
     //Move
     this.startX = x; //Save startingpoint
     this.speed = 3; //Speed
@@ -73,7 +73,7 @@ class Enemy {
 
     //EYEBROWS
     stroke(20, 35, 55);
-    strokeWeight(6);
+    strokeWeight(5);
 
     let browOuterX = this.width * 0.31;
     let browInnerX = this.width * 0.09;
@@ -85,7 +85,7 @@ class Enemy {
 
     //MOUTH
     noFill();
-    strokeWeight(2.5);
+    strokeWeight(2);
 
     let mouthW = this.width * 0.28; //Mouth width
     let mouthH = this.height * 0.09; //How much bend

@@ -9,6 +9,12 @@ function draw() {
   testScreen.show();
 }
 
+function mousePressed() {
+  if (testScreen.isButtonClicked()) {
+    console.log("You Pressed Play Again!");
+  }
+}
+
 class EndScreen {
   constructor() {
     this.buttonX = 150;
@@ -82,5 +88,22 @@ class EndScreen {
     textSize(18);
     textStyle(BOLD);
     text("PLAY AGAIN", this.buttonX, this.buttonY);
+  }
+
+  //CHECKS IF BUTTON IS CLICKED
+  isButtonClicked() {
+    let halfW = this.buttonW / 2; // Halva knappens bredd
+    let halfH = this.buttonH / 2; // Halva knappens höjd
+
+    //Check if mouse is inside button
+    if (
+      mouseX > this.buttonX - halfW &&
+      mouseX < this.buttonX + halfW &&
+      mouseY > this.buttonY - halfH &&
+      mouseY < this.buttonY + halfH
+    ) {
+      return true;  // Musen är inuti knappen!
+    }
+    return false;   // Musen är utanför knappen
   }
 }
