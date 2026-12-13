@@ -34,6 +34,8 @@ class Enemy {
       this.speed *= -1;
     }
   }
+
+  //SHOW ENEMY
   show() {
     push();
     translate(this.x, this.y);
@@ -97,11 +99,11 @@ class Enemy {
   drawHorns() {
     fill(125, 195, 85);
 
-    let outerX = this.width * 0.42; //At flat edge
+    let outerX = this.width * 0.42; //At outer edge
     let tipX = this.width * 0.5; //At tip
     let innerX = this.width * 0.18; //Inner edge
 
-    let baseY = -this.height * 0.3; //Hight flat edge
+    let baseY = -this.height * 0.3; //Hight outer edge
     let tipY = -this.height * 0.62; //Hight tip
     let topY = -this.height * 0.47; //Inner edge attatchment point
 
