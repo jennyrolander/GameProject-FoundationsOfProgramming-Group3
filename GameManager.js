@@ -8,7 +8,7 @@ let player; //craete a player variable
 /////Set up player parameters
 let playerGravity = 12;
 let playerSpeed = 12;
-let playerBounce = 0.2;
+let playerBounce = 0.1;
 
 let playerStartPosX;
 let playerStartPosY;
@@ -19,7 +19,7 @@ let platformVelocity = 3;
 let platformRowCount = 9;
 let platformColumnCount = 3;
 ////DIFFICULTY///////////
-let stageDifficulty = 0.05;
+let stageDifficulty = 0.2;
 ////UI////////////////////////////////////////////
 let canvasHeight = 600;
 let canvasWidth = 300;
@@ -53,11 +53,12 @@ function setup() {
   ); //
 
   /////////////////PLAYER///////////////////////////////////////////
-  //Define Player Start Position
-  // playerStartPosY = platGen.platColumns[platGen.platColumns.length - 1][0].yPos;
-  // playerStartPosX = platGen.platColumns[platGen.platColumns.length - 1][0].xPos;
+  
+  player = new Snowman(150, 250, 25); // define player variable
+  
 
-  player = new Snowman(150, 400, 25); // define player variable
+  //Define Player Start Position
+
 } //END of FUNCTION SETUP
 
 function draw() {
@@ -68,7 +69,8 @@ function draw() {
   gameUI();
 
   ////////////DRAW PLATFORMS && PLATFORM BEHAVIOUR/////////////////////////
-  platGen.drawPlatforms();
+ 
+    platGen.drawPlatforms();
 
   //Platform Position Update(THREADMILL)
   if (player.yPos + player.height > 200 && player.yPos + player.height < 350) {
@@ -88,6 +90,7 @@ function draw() {
   }
 
   ////////PLAYER && PLAYER BEHAVIOUR/////////////////////////////////////
+
   player.show(); // draw character;
 
   player.applyGravity(); // make player fall in a specific rate
@@ -165,7 +168,10 @@ function gameScreen() {
 ///RELOAD Function
 function keyPressed() {
   if (key === "r") {
-    player = new Snowman(150, 400, 25);
+      
+    //Define Player Start Position
+    player = new Snowman(150, 250, 25); // define player variable
+    
     platGen = new PlatformGenerator();
     let offsetRowAmout = canvasHeight / platformRowCount;
     platGen.createPlatformGrid(

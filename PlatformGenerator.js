@@ -13,48 +13,50 @@ export default class PlatformGenerator {
     this.rowOffesetAmount = 0;
     this.platformWidth = 80;
     this.platformHeight = 20;
+    this.newRow= [];
   }
 
   ///////Create a Row in a specific Y position
   createRow(posY, platformWidth, platformHeight) {
-    let newRow = [];
+    
+    this.newRow = [];
     let posX = 10; // the initial x position of the first platform in the row
     this.platformWidth = platformWidth;
     this.platformHeight = platformHeight;
 
     this.rowsSinceMoving++;
     if (this.rowsSinceMoving >= this.nextMovingTarget) {
-      newRow.push(
+      this.newRow.push(
         new MovingPlatform(random(10, 210), posY, platformWidth, platformHeight)
       );
       this.rowsSinceMoving = 0;
       this.nextMovingTarget = floor(random(10, 16));
       this.emptyRows = 0;
-      return newRow;
+      return this.newRow;
     }
 
     //// create a chance to add a new platform in a row until c equals the specified column amount, chance is defined by difficulty
     for (let c = 0; c < this.columnCount; c++) {
       if (random(1) < this.difficulty) {
-        newRow.push(new Platform(posX, posY, platformWidth, platformHeight));
+        this.newRow.push(new Platform(posX, posY, platformWidth, platformHeight));
       }
       posX += 100; // increment posX to offset platforms
     }
 
     //Track how many empty rows are between each other. Add a row if needed.
-    if (newRow.length === 0) {
+    if (this.newRow.length === 0) {
       this.emptyRows++;
       // Create a platform for empty spaces and reset empty row count
-      if (this.emptyRows >= 1) {
+      if (this.emptyRows > 1) {
         let randomX = 10 + floor(random(this.columnCount)) * 100;
-        newRow.push(new Platform(randomX, posY, platformWidth, platformHeight));
+        this.newRow.push(new Platform(randomX, posY, platformWidth, platformHeight));
         this.emptyRows = 0;
       }
     } else {
       this.emptyRows = 0; // reset counter whenever a row has platforms
     }
 
-    return newRow;
+    return this.newRow;
   }
 
   //Create a grid of platforms with the amount of rows defined by rowCount
@@ -93,8 +95,7 @@ export default class PlatformGenerator {
       }
     }
 
-    let bottomY =
-      this.topY + (this.platColumns.length - 1) * this.rowOffesetAmount;
+    let bottomY = this.topY + (this.platColumns.length - 1) * this.rowOffesetAmount; //Find the position of the last row by mult row count * offset distance + the start offset
     if (bottomY > canvasHeight - this.platformHeight) {
       this.platColumns.pop();
       //For every row deleted, add their distance to the score

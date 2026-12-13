@@ -50,7 +50,7 @@ export class MovingPlatform extends Platform {
     this.speed = speed;
   }
 
-  make(canvasWidth) {
+  make() {
     // Move horizontally and bounce off canvas edges (0 and 300)
     this.xPos += this.speed;
     if (this.xPos <= 0 || this.xPos + this.width >= 300) {
