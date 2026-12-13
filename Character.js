@@ -26,6 +26,7 @@ export default class Snowman {
   // Make the snowman jump when hitting platform
   jump() {
     this.velocityY = this.jumpForce;
+    
   }
 
   isColliding(p) {
@@ -64,6 +65,7 @@ export default class Snowman {
     //Nose shoots
     if (this.noseShot === 1) {
       this.noseEdgeY -= 20;
+      
     }
 
     //Get nose back

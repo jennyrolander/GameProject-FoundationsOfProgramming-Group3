@@ -1,26 +1,7 @@
 import Snowman from "./Character.js";
 import Platform from "./Platform.js";
 
-let testScreen;
-
-function setup() {
-  createCanvas(300, 600);
-  testScreen = new StartScreen();
-}
-
-function draw() {
-  testScreen.show();
-}
-
-window.setup = setup;
-window.draw = draw;
-function mousePressed() {
-  if (testScreen.isButtonClicked()) {
-    console.log("You Pressed Play");
-  }
-}
-
-class StartScreen {
+export default class StartScreen {
   constructor() {
     this.buttonX = 150;
     this.buttonY = 205;

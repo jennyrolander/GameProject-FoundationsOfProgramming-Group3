@@ -59,7 +59,7 @@ export default class PlatformGenerator {
     if (this.newRow.length === 0) {
       this.emptyRows++;
       // Create a platform for empty spaces and reset empty row count
-      if (this.emptyRows > 1) {
+      if (this.emptyRows >= 1) {
         let randomX = 10 + floor(random(this.columnCount)) * 100;
         this.newRow.push(new Platform(randomX, posY, platformWidth, platformHeight));
         this.emptyRows = 0;

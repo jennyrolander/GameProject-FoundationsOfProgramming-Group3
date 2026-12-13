@@ -1,21 +1,5 @@
-let testScreen;
 
-function setup() {
-  createCanvas(300, 600);
-  testScreen = new EndScreen();
-}
-
-function draw() {
-  testScreen.show();
-}
-
-function mousePressed() {
-  if (testScreen.isButtonClicked()) {
-    console.log("You Pressed Play Again!");
-  }
-}
-
-class EndScreen {
+export default class EndScreen {
   constructor() {
     this.buttonX = 150;
     this.buttonY = 430;
