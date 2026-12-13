@@ -14,8 +14,18 @@ class Platform {
 class BreakingPlatform extends Platform {
   constructor(platformPosX, platformPosY, width, height) {
     super(platformPosX, platformPosY, width, height);
+    this.isBroken = false; //Checks if broken
+  }
+  //Executes when snowman lands on platform
+  break() {
+    this.isBroken = true;
   }
   make() {
+    //If broken, let it fall down
+    if (this.isBroken) {
+      this.yPos += 8;
+    }
+
     //Iceblock platform with crack
     fill(190, 235, 250);
     stroke(70, 130, 160);
@@ -47,4 +57,9 @@ function draw() {
   background(0, 150, 255);
   //Draw platform
   testPlatform.make();
+
+  //Test - click for breaking
+}
+function mousePressed() {
+  testPlatform.break();
 }
