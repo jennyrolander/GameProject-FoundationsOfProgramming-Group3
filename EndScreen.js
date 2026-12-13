@@ -17,7 +17,7 @@ class EndScreen {
     this.buttonH = 45;
   }
 
-  show() {
+  show(score = 0, highScore = 0) {
     background(65, 110, 220);
 
     //TITEL DESIGN
@@ -36,6 +36,37 @@ class EndScreen {
     strokeWeight(3);
     fill(220, 248, 255);
     text("GAME OVER", 150, 110);
+
+    //SCORE BOARD
+    rectMode(CENTER);
+    fill(220, 248, 255, 220);
+    stroke(30, 42, 68);
+    strokeWeight(2);
+    rect(150, 265, 220, 160);
+
+    //Text in scoreboard
+    noStroke();
+    fill(30, 42, 68);
+
+    //Your score
+    textSize(14);
+    textStyle(NORMAL);
+    text("YOUR SCORE", 150, 214);
+
+    //Score
+    textSize(20);
+    textStyle(BOLD);
+    text(score, 150, 244);
+
+    //Your highscore
+    textSize(14);
+    textStyle(NORMAL);
+    text("YOUR HIGHSCORE", 150, 280);
+
+    //Highscore
+    textSize(20);
+    textStyle(BOLD);
+    text(highScore, 150, 313);
 
     //PLAY AGAIN BUTTON
     rectMode(CENTER);
