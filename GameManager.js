@@ -2,6 +2,9 @@
 import Platform from "./Platform.js";
 import Snowman from "./Character.js";
 import PlatformGenerator from "./PlatformGenerator.js";
+import Enemy from "./Enemy.js";
+
+
 
 //////PLAYER//////////////////////////////
 let player; //craete a player variable
@@ -27,6 +30,7 @@ let snow = [];
 let myScore;
 let allTimeScores = [];
 let highScore;
+let isGameOver = false;
 
 function setup() {
   //////////CANVAS//////////////////////////////////////
@@ -69,7 +73,8 @@ function draw() {
   background(20, 180, 200);
   //Make decorated background
   gameScreen();
-  gameUI();
+  
+  //gameUI();
 
   ////////////DRAW PLATFORMS && PLATFORM BEHAVIOUR/////////////////////////
  
@@ -92,7 +97,34 @@ function draw() {
     player.yPos += speedPlatforms;
   }
 
+  //////ENEMY and ENEMY Behaviour/////////////////////////////////
+
+  for (let e of platGen.enemies) {
+  // check if player touches enemy
+  let hitX = abs(player.x - e.x) < player.r + e.width * 0.4;
+  let hitY = abs(player.yPos - e.y) < player.r + e.height * 0.4;
+
+  if (hitX && hitY) {
+    isGameOver = true;
+  }
+
+  //check if carrot shot touches enemy
+
+  for (let i = platGen.enemies.length - 1; i >= 0; i--) {
+    let e = platGen.enemies[i];
+
+    if (e.isHitByCarrot(player)) {
+      platGen.enemies.splice(i, 1); // kill enemy
+
+      // reset carrot shot
+      player.noseShot = 0;
+      player.noseEdgeY = 0;
+    }
+  }
+}
   ////////PLAYER && PLAYER BEHAVIOUR/////////////////////////////////////
+
+
 
   player.show(); // draw character;
 
@@ -118,15 +150,19 @@ function draw() {
       }
     }
   }
-  ////// GAME OVER
 
   if (player.yPos > canvasHeight) {
-    gameOver();
+    isGameOver = true;
   }
+  ////// GAME OVER
+   if (isGameOver) {
+    gameOver();
+    return; }
 
   ////////////DRAW UI/////////////////////////////////////////////////
   gameUI();
 } //END of FUNCTION DRAW
+
 
 //GAME UI DEFINITION//////////////////////////
 function gameUI() {
@@ -176,7 +212,8 @@ function gameScreen() {
 ///RELOAD Function
 function keyPressed() {
   if (key === "r") {
-      
+    
+     isGameOver = false;
     //Define Player Start Position
     player = new Snowman(150, 250, 25); // define player variable
     

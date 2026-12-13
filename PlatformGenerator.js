@@ -1,4 +1,5 @@
 import Platform, { MovingPlatform, BreakingPlatform} from "./Platform.js";
+import Enemy from "./Enemy.js";
 
 export default class PlatformGenerator {
   constructor() {
@@ -14,6 +15,10 @@ export default class PlatformGenerator {
     this.platformWidth = 80;
     this.platformHeight = 20;
     this.newRow= [];
+
+    this.enemies = [];
+    this.rowsSinceEnemy = 0;
+    this.nextEnemyTarget = floor(random(8, 17)); //2 enemies p/ screen
   }
 
   ///////Create a Row in a specific Y position
@@ -63,6 +68,20 @@ export default class PlatformGenerator {
       this.emptyRows = 0; // reset counter whenever a row has platforms
     }
 
+    // Create enemies
+    this.rowsSinceEnemy++;
+    if (this.rowsSinceEnemy >= this.nextEnemyTarget && this.newRow.length > 0) {
+    // Pick a random regular brick platform from this row
+    let targetPlat = random(this.newRow);
+
+    // Add enemy to the middle of platform
+    let enemyX = targetPlat.xPos + this.platformWidth / 2;
+    let enemyY = targetPlat.yPos - 25; //position enemys in Y based off of hight and platform yPos
+
+    this.enemies.push(new Enemy(enemyX, enemyY));
+    this.rowsSinceEnemy = 0;
+    this.nextEnemyTarget = floor(random(8, 17));
+}
     return this.newRow;
   }
 
@@ -83,11 +102,20 @@ export default class PlatformGenerator {
 
   //draw the created platforms
   drawPlatforms() {
+    
+   //draw platforms
     for (let row of this.platColumns) {
       for (let p of row) {
         p.make();
       }
     }
+
+    //Draw and move enemies on platforms
+      for (let e of this.enemies)
+         {
+          e.move();
+          e.show();
+        }
   }
 
   //Update the platform grid by craeting a row everytime the player is on the top half of the canvas
@@ -114,5 +142,13 @@ export default class PlatformGenerator {
     }
     //if the bottom row position is ouside of canvas, find the top platform position and offset
     //then add a new platform in that position as the first member of the platColumns array
+
+        //Update enemies on platforms
+        for (let i = this.enemies.length - 1; i >= 0; i--) {
+        this.enemies[i].y += platformVelocity;
+        if (this.enemies[i].y - this.enemies[i].height / 2 > canvasHeight) {
+        this.enemies.splice(i, 1);
+      }
+    }
   }
 }

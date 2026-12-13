@@ -1,25 +1,13 @@
-let testEnemy;
-
-function setup() {
-  createCanvas(400, 400);
-  testEnemy = new Enemy(200, 200);
-}
-function draw() {
-  background(170, 240, 255);
-  testEnemy.move();
-  testEnemy.show();
-}
-
-class Enemy {
+export default class Enemy {
   constructor(x, y) {
     this.x = x;
     this.y = y;
-    this.width = 58;
-    this.height = 70;
+    this.width = 41;
+    this.height = 50;
     //Move
     this.startX = x; //Save startingpoint
     this.speed = 3; //Speed
-    this.moveRange = 25; //How far moves left/right
+    this.moveRange = 11; //How far moves left/right
   }
 
   //MOVE ENEMY BACK AND FORTH
@@ -112,5 +100,20 @@ class Enemy {
 
     //Right horn
     triangle(outerX, baseY, tipX, tipY, innerX, topY);
+  }
+  //Check if it is hit by carrot
+  isHitByCarrot(player) {
+    // check if player is firing carrot
+    if (player.noseShot !== 1) return false;
+
+    // calculate carrot position
+    let carrotX = player.x;
+    let carrotY = player.yPos + player.noseEdgeY + player.headY + player.headR * 0.15;
+
+    // check if carrot and enemy overlap
+    let hitX = abs(carrotX - this.x) < this.width / 2;
+    let hitY = abs(carrotY - this.y) < this.height / 2;
+
+    return hitX && hitY;
   }
 }
