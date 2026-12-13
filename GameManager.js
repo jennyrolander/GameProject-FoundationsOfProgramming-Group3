@@ -105,13 +105,16 @@ function draw() {
     // for each row inside platforms columns array
     for (let p of row) {
       //for each platform in each row
-      if (
-        player.isColliding(p) === true
-      ) //If Player bounds hits platform bounds///
+      if (player.isColliding(p) === true) //If Player bounds hits platform bounds///
       {
         player.yPos = p.yPos - player.height;
         //Player Bounces on that platform w specified velocity
         player.jump();
+
+        if(p instanceof BreakingPlatform)
+        {
+          p.break();
+        }
       }
     }
   }

@@ -1,4 +1,4 @@
-import Platform, { MovingPlatform } from "./Platform.js";
+import Platform, { MovingPlatform, BreakingPlatform} from "./Platform.js";
 
 export default class PlatformGenerator {
   constructor() {
@@ -32,6 +32,13 @@ export default class PlatformGenerator {
       this.rowsSinceMoving = 0;
       this.nextMovingTarget = floor(random(10, 16));
       this.emptyRows = 0;
+      return this.newRow;
+    }
+
+      if (this.rowsSinceMoving %2 === 0 && this.rowsSinceMoving%3 === 0) {
+      this.newRow.push(
+        new BreakingPlatform(random(10, 210), posY, platformWidth, platformHeight)
+      );
       return this.newRow;
     }
 
