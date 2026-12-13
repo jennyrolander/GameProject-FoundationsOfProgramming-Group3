@@ -3,7 +3,7 @@ export default class Snowman {
     this.x = x;
     this.yPos = y;
     this.r = r;
-    this.speed = 20; //Decides speed
+    this.speed = 15; //Decides speed
     this.direction = 1; //Changes direction of face left/right
     this.noseShot = 0; //Decides when nose is shot
     this.noseEdgeY = 0; //Decides when nose is at the edge
@@ -85,7 +85,7 @@ export default class Snowman {
   //Contours head and body
   drawBody() {
     stroke(0);
-    strokeWeight(4);
+    strokeWeight(3);
     noFill();
     circle(0, 0, this.r * 2);
     circle(0, this.headY, this.headR * 2);
@@ -143,14 +143,14 @@ export default class Snowman {
     let neckW = this.headR * 2;
 
     stroke(0);
-    strokeWeight(1, 5);
+    strokeWeight(1.5);
     fill(0, 155, 119);
 
     //Hanging parts
-    rect(-neckW * 0.45, neckY, 9, 24, 1);
-    rect(-neckW * 0.25, neckY + 2, 9, 28, 1);
+    rect(-neckW * 0.45, neckY, this.headR * 0.43, this.headR * 1.15, 1);
+    rect(-neckW * 0.25, neckY + 2, this.headR * 0.43, this.headR * 1.35, 1);
 
     //Neck part
-    rect(-neckW / 2, neckY - 5.5, neckW, 11, 5);
+    rect(-neckW / 2, neckY - this.headR * 0.25, neckW, this.headR * 0.52, 5);
   }
 }
